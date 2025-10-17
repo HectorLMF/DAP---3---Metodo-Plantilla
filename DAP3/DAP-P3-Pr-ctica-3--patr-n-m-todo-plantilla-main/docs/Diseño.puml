@@ -1,0 +1,59 @@
+@startuml
+interface DivConquerTemplate.Solution {
+}
+class MergeSort.SortSolution {
++ int[] sorted
+}
+
+class FindMax.MaxDivConq {
+# boolean isSimple(Problem)
+# Solution simplySolve(Problem)
+# Problem[] decompose(Problem)
+# Solution combine(Problem,Solution[])
+}
+
+class FindMax.MaxSolution {
++ int value
+}
+
+class org.example.Main {
++ {static} void main(String[])
+}
+
+abstract class DivConquerTemplate.DivConqTemplate {
++ Solution solve(Problem)
+# {abstract}boolean isSimple(Problem)
+# {abstract}Solution simplySolve(Problem)
+# {abstract}Problem[] decompose(Problem)
+# {abstract}Solution combine(Problem,Solution[])
+}
+
+class FindMax.MaxProblem {
++ int[] array
++ int start
+}
+
+class MergeSort.SortProblem {
++ int[] array
++ int start
+}
+
+class MergeSort.MergeSortDivConq {
+# boolean isSimple(Problem)
+# Solution simplySolve(Problem)
+# Problem[] decompose(Problem)
+# Solution combine(Problem,Solution[])
+- int[] merge(int[],int[])
+}
+
+interface DivConquerTemplate.Problem {
+}
+
+
+DivConquerTemplate.Solution <|.. MergeSort.SortSolution
+DivConquerTemplate.DivConqTemplate <|-- FindMax.MaxDivConq
+DivConquerTemplate.Solution <|.. FindMax.MaxSolution
+DivConquerTemplate.Problem <|.. FindMax.MaxProblem
+DivConquerTemplate.Problem <|.. MergeSort.SortProblem
+DivConquerTemplate.DivConqTemplate <|-- MergeSort.MergeSortDivConq
+@enduml
